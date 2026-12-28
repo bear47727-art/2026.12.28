@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生活常識大冒險：知識之島</title>
+  <link rel="stylesheet" href="style.css?v=20261228-ceremony-2">
+</head>
+<body>
+  <div id="game">
+    <header class="top-bar">
+      <div class="game-title">🌳 知識之島</div>
+      <div class="game-info">
+        <span id="score">⭐ 分數：0</span>
+        <span id="progress">📖 題目：0 / 5</span>
+        <button id="world-menu-button" class="settings-button hidden" type="button">🌍 世界選單</button>
+        <button id="settings-button" class="settings-button" type="button">⚙ 設定</button>
+      </div>
+    </header>
+
+    <main id="game-screen" class="menu-open">
+      <div id="menu-backdrop" aria-hidden="true"></div>
+      <div id="scene-label">知識之島入口</div>
+      <div id="guide-tracker" class="hidden" aria-live="polite"></div>
+      <div id="objective-subtitle" class="hidden" role="status" aria-live="polite"></div>
+      <div id="three-container"></div>
+      <div id="welcome-panel" class="panel">
+        <p class="eyebrow">THREE-D KNOWLEDGE ADVENTURE</p>
+        <h1>生活常識大冒險<br>知識之島</h1>
+        <p id="intro-copy">選擇九個世界中的任一世界，每個世界獨立挑戰五題！</p>
+        <p class="instructions">
+          電腦：WASD／方向鍵移動，靠近提問者答題，按 E 開啟世界選單。<br>
+          手機：使用下方方向按鈕移動，點擊上方世界選單自由換世界。
+        </p>
+        <button id="start-button">選擇世界</button>
+      </div>
+
+      <div id="world-menu-panel" class="panel world-menu-panel hidden">
+        <h1 id="world-menu-title">選擇冒險世界</h1>
+        <p id="world-menu-copy">每個世界有五道隨機題目，可自由選擇，不必依序闖關。</p>
+        <p id="world-progress">已完成 0 / 9 個世界</p>
+        <div id="world-list" class="world-list"></div>
+        <button id="world-menu-home" type="button">回主頁</button>
+      </div>
+
+      <div id="dialog-panel" class="panel hidden">
+        <h2 id="npc-name">知識守護者</h2>
+        <p id="question-text"></p>
+        <div id="answer-buttons"></div>
+        <button id="hint-button" class="hint-button">🦉 請智慧貓頭鷹提示</button>
+        <p id="hint-text"></p>
+        <p id="feedback"></p>
+        <button id="next-button" class="hidden">下一題</button>
+      </div>
+
+      <div id="result-panel" class="panel hidden">
+        <h1 id="result-title"></h1>
+        <p id="result-message"></p>
+        <p id="result-stars" class="result-stars" aria-label="本次獲得的星星"></p>
+        <p id="final-score"></p>
+        <button id="restart-button">再玩一次</button>
+        <button id="result-world-menu-button" type="button">回世界選單</button>
+        <button id="result-home-button" class="exit-button" type="button">回主頁</button>
+      </div>
+      <div id="settings-panel" class="panel settings-panel hidden">
+        <h2 id="settings-title">設定</h2>
+        <label class="setting-row" for="volume-control">
+          <span id="volume-label">音量</span>
+          <input id="volume-control" type="range" min="0" max="1" step="0.05" value="0.5">
+        </label>
+        <label class="setting-row" for="language-control">
+          <span id="language-label">語言</span>
+          <select id="language-control">
+            <option value="zh-Hant">繁體中文</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <div class="settings-actions">
+          <button id="close-settings-button" type="button">返回遊戲</button>
+          <button id="exit-button" class="exit-button" type="button">離開遊戲</button>
+          <button id="reset-progress-button" class="reset-button" type="button">重置遊戲進度</button>
+        </div>
+      </div>
+      <div id="transition-overlay" aria-hidden="true"></div>
+    </main>
+
+    <footer>
+      <span>WASD／方向鍵移動</span>
+      <span>靠近 NPC 自動互動</span>
+      <span id="footer-instruction">每個世界五題・按 E 開啟世界選單</span>
+    </footer>
+
+    <div id="mobile-controls">
+      <button data-move="forward">▲</button>
+      <div>
+        <button data-move="left">◀</button>
+        <button data-move="backward">▼</button>
+        <button data-move="right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sketch.js?v=20261228-ceremony"></script>
+</body>
+</html>
